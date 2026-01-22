@@ -4,29 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Web Page</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <!--Enter Page-->
-    <section id="enter-screen" class="screen hidden">
-        <h1>Welcome, Jacob!</h1>
-        <p>A little birdie told me that you like your feathered friends.</p>
+    <section id="enter-screen">
+        <h1>welcome, jacob!</h1>
+        <p>a little birdie told me that you like your feathered friends.</p>
 
-        <buddon id="enter-button" class="btn">
-            Click here to meet your bird of the day!
+        <button id="enter-button" class="btn">
+            click here to meet your bird of the day!
         </button>
     </section>
 
     <!--Main App-->
-    <section id="bird-screen" class ="screen-hidden">
-        <h1>Your Bird of the Day is:</h1>
-        
-        <img id="bird-image" alt="Bird of the Day">
+    <section id="bird-screen" class ="hidden">
+        <button id="open-favorites">view favorites</button>
+
+        <h2 id="today-date"></h2>
+
+        <h1>your bird of the day is:</h1>
         <h2 id="bird-name"></h2>
-        <p id="bird-fact"></p>
+        <img id="bird-image" alt="Bird of the Day">
+
         <p id="love-note"></p>
 
-        <button id="playSong">Play Birdsong!</button>
+        <h3>read about your bird here:</h3>
+        <p id="bird-fact"></p>
+
+        <div class="bird-log">
+            <h2>i have some more questions...</h2>
+            <p>have you seen this bird before?</p>
+            <label>
+                <input type="radio" name="seen-status" valie="yes">
+                yes
+            </label><br>
+
+            <label>
+                <input type="radio" name="seen-status" valie="yes">
+                no
+            </label><br>
+
+            <button id="save-status-button" class="btn">submit</button>
+        </div>
+
+        <div class="favorites">
+            <button id="favorite-button" class="btn">Add to Favorites</button>
+        </div>
     </section>
+
+    <section id="favorites-screen" class="hidden">
+        <h1>your favorite birds</h1>
+
+        <p id="empty-message" style="display:none;">
+            no favorites yet — add some birds you love.
+        </p>
+
+        <ul id="favorites-list"></ul>
+
+        <button id="back-home">back to home</button>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

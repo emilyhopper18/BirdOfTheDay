@@ -1,0 +1,82 @@
+:root {
+  --1-color: #fff2d8;
+  --7-color: #f2e9d4;
+  --2-color: #fccdd3;
+  --3-color: #fca2cf;
+  --4-color: #d8f4f6;
+  --5-color: #ade1eb;
+  --6-color: #2a3031;
+  --8-color: #f3dada;
+  --9-color:#dbaec5;
+
+}
+
+.hidden {
+    display: none;
+}
+
+body {
+  font-family: 'Andale Mono', monospace;
+  background-color: var(--1-color);
+  color: var(--9-color);
+  display: flex;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.header {
+  height: 50px;
+  background-color: var(--2-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  cursor: pointer;
+}
+.header:hover{
+  font-size: 16px;
+
+}
+
+img {
+  display: 300px;
+  border-radius: 50px;
+}
+
+#bird-image {
+  max-width: 50%;
+  display: block;
+}
+
+#bird-fact {
+  font-size: 20px;
+  margin-top: 20px;
+  background-color: var(--7-color);
+  padding: 15px;
+  border-radius: 50px;
+  margin-left: 10px;
+}
+
+.btn {
+  top: 20px;
+  right: 20px;
+  background: var(--3-color);
+  font-family: 'Andale Mono', monospace;
+  color: var(--6-color);
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+}
