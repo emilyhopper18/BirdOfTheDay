@@ -77,6 +77,7 @@ function main() {
     // Menu
     const menuToggle = document.getElementById("menu-toggle");
     const menu = document.getElementById("bird-menu");
+    const overlay = document.getElementById("menu-overlay");
 
     const menuBird = document.getElementById("menu-bird");
     const menuFavorites = document.getElementById("menu-favorites");
@@ -84,30 +85,87 @@ function main() {
     const menuNotSeen = document.getElementById("menu-not-seen");
 
     // Toggle menu open/close
+
+    function openMenu() {
+        menu.classList.add("open");
+        menuToggle.classList.add("open");
+        overlay.classList.remove("hidden");
+    }
+
+    function closeMenu() {
+        menu.classList.remove("open");
+        menuToggle.classList.remove("open");
+        overlay.classList.add("hidden");
+    }
+
     menuToggle.addEventListener("click", () => {
-        menu.classList.toggle("open");
+        if (menu.classList.contains("open")) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
+
+    overlay.addEventListener("click", closeMenu);
 
     // Menu actions
     menuBird.addEventListener("click", () => {
-        menu.classList.remove("open");
+        closeMenu()
         showBirdScreen();
     });
 
     menuFavorites.addEventListener("click", () => {
-        menu.classList.remove("open");
+        closeMenu();
         showFavoritesScreen();
     });
 
     menuSeen.addEventListener("click", () => {
-        menu.classList.remove("open");
+        closeMenu();
         showSeenScreen(); // you can stub this for now
     });
 
     menuNotSeen.addEventListener("click", () => {
-        menu.classList.remove("open");
+        closeMenu();
         showNotSeenScreen(); // stub for now
     });
 }
 
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Prevent Chrome from automatically showing the prompt
+  e.preventDefault();
+  deferredPrompt = e;
+
+  // Show your custom install button
+  const installButton = document.getElementById('install-btn');
+  installButton.style.display = 'block';
+
+  installButton.addEventListener('click', () => {
+    // Show the prompt
+    deferredPrompt.prompt();
+
+    // Wait for the user response
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        console.log('User accepted the install');
+      } else {
+        console.log('User dismissed the install');
+      }
+      deferredPrompt = null;
+      installButton.style.display = 'none';
+    });
+  });
+});
+
+
 window.addEventListener("load", main);
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log("Service Worker registered:", reg))
+            .catch(err => console.error("Service Worker registration failed:", err));
+    });
+}
+

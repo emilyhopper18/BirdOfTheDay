@@ -3,75 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web Page</title>
+    <title>BIRDILY</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 
 <body>
     <!--Enter Page-->
-    <section id="enter-screen">
-        <h1>welcome, jacob!</h1>
-        <p>a little birdie told me that you like your feathered friends.</p>
+    <div class="iphone-frame">
+        <div class="iphone-content">
+            <!-- Install button (hidden by default) -->
+            <button id="install-btn" style="display:none; margin: 10px; padding: 10px; border-radius: 10px; background-color: #4CAF50; color: white; font-weight: bold;">
+                Install BIRDILY
+            </button>
 
-        <button id="enter-button" class="btn">
-            click here to meet your bird of the day!
-        </button>
-    </section>
+            <section id="enter-screen">
+                <h2>welcome, jacob!</h2>
+                <h1>BIRDILY</h1>
+                <p>a little birdie told me that you like your feathered friends!</p>
+                
+                <div class="enter-picture"></div>
 
-    <!--Main App-->
-    <section id="bird-screen" class ="hidden">
-        <header class="bird-header">
-            <button id="menu-toggle" class="menu-btn">☰</button>
+                <p></p>
+                <button id="enter-button" class="button">
+                    click here to meet your bird of the day!
+                </button>
+                
+                <p>love,</p>
+                <p>emily</p>
+            </section>
 
-            <nav id="bird-menu" class="menu">
-                <button id="menu-bird">bird of the day</button>
-                <button id="open-favorites">favorites</button>
-                <button id="menu-seen">birds you've seen</button>
-                <button id="menu-not-seen">birds you haven't seen</button>
-            </nav>
-        </header>
-        
+        <!--Main App-->
+            <section id="bird-screen" class ="hidden">
+                <header class="bird-header">
+                    <button id="menu-toggle" class="menu-btn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
 
-        <h2 id="today-date"></h2>
+                    <h1 class="app-name">BIRDILY</h1>
 
-        <h1>your bird of the day is:</h1>
-        <h2 id="bird-name"></h2>
-        <img id="bird-image" alt="Bird of the Day">
+                    <nav id="bird-menu" class="menu">
+                        <button id="menu-bird">bird of the day</button>
+                        <button id="open-favorites">favorites</button>
+                        <button id="menu-seen">birds you've seen</button>
+                        <button id="menu-not-seen">birds you haven't seen</button>
+                    </nav>
+                </header>
 
-        <p id="love-note"></p>
+                <div id="menu-overlay" class="menu-overlay hidden"></div>
+                
+                <div class="love-note-container">
+                    <p id="love-note"></p>
+                </div>
 
-        <div class="bird-log">
-            <h2>i have some more questions...</h2>
-            <p>have you seen this bird before?</p>
-            <label>
-                <input type="radio" name="seen-status" value="yes">
-                yes
-            </label><br>
+                <h2 id="today-date"></h2>
 
-            <label>
-                <input type="radio" name="seen-status" value="no">
-                no
-            </label><br>
+                <h2>your bird of the day is:</h2>
+                <h2 id="bird-name"></h2>
+                <div class="favorites">
+                    <button id="favorite-button">Add to Favorites</button>
+                </div>
+                <img id="bird-image" alt="Bird of the Day">
 
-            <button id="save-status-button" class="btn">submit</button>
+                <div class="bird-log">
+                    <p>have you seen this bird before?</p>
+                    <input type="radio" id="seen-yes" name="seen-status" value="yes">
+                    <label for="seen-yes">yes</label><br>
+
+                    <input type="radio" id="seen-no" name="seen-status" value="no">
+                    <label for="seen-no">no</label><br>
+
+                    <button id="save-status-button">submit</button>
+                </div>
+
+            </section>
+
+            <section id="favorites-screen" class="hidden">
+                <h1>your favorite birds</h1>
+
+                <p id="empty-message" class="hidden">
+                    no favorites yet — add some birds you love.
+                </p>
+
+                <ul id="favorites-list"></ul>
+
+                <button id="back-home" class="btn">back to home</button>
+            </section>
         </div>
-
-        <div class="favorites">
-            <button id="favorite-button" class="btn">Add to Favorites</button>
-        </div>
-    </section>
-
-    <section id="favorites-screen" class="hidden">
-        <h1>your favorite birds</h1>
-
-        <p id="empty-message" class="hidden">
-            no favorites yet — add some birds you love.
-        </p>
-
-        <ul id="favorites-list"></ul>
-
-        <button id="back-home" class="btn">back to home</button>
-
+    </div>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

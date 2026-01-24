@@ -1,0 +1,17 @@
+{
+  "name": "BIRDILY",
+  "short_name": "Birdily",
+  "description": "a bird of the day app for jacob!",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icons/birdily.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

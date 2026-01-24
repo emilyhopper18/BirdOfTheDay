@@ -1,5 +1,5 @@
 :root {
-  --1-color: #fff2d8;
+  --1-color: rgb(254, 254, 254);
   --7-color: #f2e9d4;
   --2-color: #fccdd3;
   --3-color: #fca2cf;
@@ -16,7 +16,7 @@
 }
 
 body {
-  font-family: 'Andale Mono', monospace;
+  font-family: 'HamIsCute', monospace;
   background-color: var(--1-color);
   color: var(--9-color);
   display: flex;
@@ -27,41 +27,37 @@ h1 {
   font-weight: bold;
 }
 
-h2 {
-  font-size: 28px;
-  font-weight: bold;
-}
 
 p {
-  font-size: 18px;
+  font-size: 12px;
   margin: 10px 0;
 }
 
 #today-date {
-  font-size: 25px;
-  margin-top: 10px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 1rem;
   font-weight: bold;
 }
 
-.header {
-  height: 50px;
-  background-color: var(--2-color);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
+#bird-name {
+  font-size: 2rem;
+  letter-spacing: 0.1rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+#love-note {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--9-color);
+  text-align: center;
   font-weight: bold;
-  border-top-left-radius: 30px;
-  border-top-right-radius: 30px;
-  cursor: pointer;
-}
-.header:hover{
-  font-size: 16px;
+  -webkit-text-stroke: .5px white; /* stroke width + color */
 
 }
 
-#bird-screen, #favorites-screen {
+#enter-screen, #bird-screen, #favorites-screen {
   width: 400px;
   margin: 0 auto;
   position: relative;
@@ -81,7 +77,7 @@ img {
 #bird-image {
   max-width: 100%;
   display: block;
-  margin: 0 auto;
+  margin: 1.5rem 0;
 }
 
 #bird-fact {
@@ -93,25 +89,22 @@ img {
   margin-left: 10px;
 }
 
-.btn {
-  top: 20px;
-  right: 20px;
-  background: var(--9-color);
-  font-family: 'Andale Mono', monospace;
-  color: var(--1-color);
-  font-size: 18px;
+button {
+  background: #8fa81f; /* softer olive */
+  color: #fffaf0;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  margin: 0 auto;
   border: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
   cursor: pointer;
-  border-radius: 50px;
-  padding: 1% 1% 1% 1%;
-  transition-duration: 0.4s;
-  margin: 10px;
 }
 
-.btn:hover {
-  padding: 1.1% 1.1% 1.1% 1.1%;
-  transition-duration: 0.4s;
-  box-shadow: 5px 5px 5px #0d3c02;
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.1);
 }
 
 #open-favorites {
@@ -119,51 +112,105 @@ img {
 }
 
 .bird-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 20px;
+  background-color: var(--8-color);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* subtle shadow */
+  border-radius: 10px;
+}
 
+.app-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--9-color);
+  text-align: center;
+  flex: 1;         
 }
 
 .menu-btn {
-  font-size: 1.5rem;
+  position: absolute;
+  left: 20px;
+  width: 30px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--9-color);
-  padding: 1% 1% 1% 1%;
+  padding: 0;
+  margin: 0;
+  z-index: 1010;
+}
+
+.menu-btn:hover {
+  transform: scale(1.05);
+}
+
+.menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--9-color);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 .menu {
-  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: 250px;
   color: var(--1-color);
   background-color: var(--8-color);
-  border-radius: 50px;
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 1005;
 
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transform: translateY(-10px);
 
   transition:
-    max-height 0.35s ease,
+    max-height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
     opacity 0.25s ease,
     transform 0.25s ease;
 }
 
 .menu button {
+  width: 100%;
   background: var(--9-color);
   font-family: 'Andale Modo', monospace;
-  font-size: 1.1rem;
+  font-size: 1rem;
   border-radius: 50px;
   border: none;
   text-align: left;
-  font-size: 1rem;
   cursor: pointer;
-  padding: 1% 1% 1% 1%;
-  transition-duration: 0.4s;
-  text-align: left;
+  padding: 10px;
   transition: all 0.2s ease;
-  margin: 4px;
+  margin: 4px 0;
 }
 
 .menu button:hover {
@@ -175,7 +222,110 @@ img {
 }
 
 .menu.open {
-  max-height: 300px;
+  max-height: 500px;
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
 }
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 242, 216, 0.0);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.love-note-container {
+  background-image: url("../assets/clouds.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: bottom center;
+
+  padding: 2.5rem 1.5rem;
+  margin: 2rem auto;
+  max-width: 320px;
+
+  border-radius: 24px;
+
+  display: block;
+}
+
+div.enter-picture {
+  content:url("../assets/birdletter.jpg");
+  padding: 10px;
+  margin: 0 auto;
+  max-width: 150px;;
+  
+}
+
+div.divider {
+  content:url("../assets/ghibli-banner.jpg");
+  padding: 10px;
+  margin: 0 auto;
+  max-width: 400px;
+}
+
+.iphone-frame {
+  max-width: 90vw;
+  aspect-ratio: 375 / 667; /* maintains iPhone shape */
+  border: 6px solid #809c13;
+  border-radius: 50px;
+  padding: 2%;
+  margin: 40px auto;
+  background-color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-content {
+  flex: 1;                 /* take all available space */
+  overflow-y: auto;        /* vertical scroll */
+  padding-right: 10px;     /* avoid scroll cutting into content */
+}
+
+.iphone-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.iphone-content::-webkit-scrollbar-thumb {
+  background-color: #809c13;
+  border-radius: 3px;
+}
+
+.bird-log input[type="radio"] {
+  display: none; /* hide default radio button */
+}
+
+.bird-log label {
+  position: relative;
+  padding-left: 30px;      /* space for the custom circle */
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #809c13;
+  transition: color 0.2s;
+}
+
+/* Create the custom circle */
+.bird-log label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #809c13; /* green border */
+  border-radius: 50%;          /* circular */
+  background-color: white;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Fill the circle when checked */
+.bird-log input[type="radio"]:checked + label::before {
+  background-color: #809c13;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+

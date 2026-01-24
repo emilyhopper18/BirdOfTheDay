@@ -13,7 +13,7 @@ const messages = [
     "like an arctic tern, i'd take 3 round trips to the moon over my lifetime just to be with you.",
     "i've been birding all day and i finally found the bird i've been looking for: you!",
     "my navigation system always points me back to you.",
-    "my heart cracks like a bird's egg when i'm with you.",
+    "happy birthday my sweet jacob <3",
     "i'd wait for you to come to my nest every day.",
     "i'm not a bird photographer, but i can definitely picture us together.",
     "i've been surveying you for a while like a hawk, and i think you're pretty cool",

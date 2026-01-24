@@ -84,8 +84,6 @@ export async function renderBirdOfTheDay() {
         const messageEl = document.getElementById("love-note");
         messageEl.textContent = getDailyMessage();
 
-
-
     } catch (error) {
         console.error("Error rendering bird of the day:", error);
     }
