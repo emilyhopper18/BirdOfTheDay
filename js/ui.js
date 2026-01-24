@@ -8,6 +8,8 @@ import {
     removeFavorite
 } from "./storageService.js";
 
+import { getDailyMessage } from "./messageService.js";
+
 
 export function renderTodayDate() {
     const dateElement = document.getElementById("today-date");
@@ -26,21 +28,21 @@ export async function renderBirdOfTheDay() {
         const bird = await getBirdOfTheDay();
         
         // Update text content
-        document.getElementById("bird-name").textContent = bird.comName;
-        document.getElementById("bird-fact").textContent = bird.fact;
+        document.getElementById("bird-name").textContent = bird.name;
+        //document.getElementById("bird-fact").textContent = bird.fact;
         
         // Render the image with fallback
         const imageEl = document.getElementById("bird-image");
         if (bird.image) {
             imageEl.src = bird.image;
-            imageEl.alt = bird.comName;
+            imageEl.alt = bird.name;
             imageEl.style.display = "block";
         } else {
             imageEl.style.display = "none";
         }
 
         // Restore Previous State
-        restoreSeenStatus(bird.comName);
+        restoreSeenStatus(bird.name);
 
         // Save Status
         document.getElementById("save-status-button").onclick = () => {
@@ -51,7 +53,7 @@ export async function renderBirdOfTheDay() {
                 alert("Please select a status before saving.");
                 return;
             }
-            setBirdStatus(bird.comName, selected.value);
+            setBirdStatus(bird.name, selected.value);
             alert("Status saved!");
         };
 
@@ -59,7 +61,7 @@ export async function renderBirdOfTheDay() {
         const favoriteButton = document.getElementById("favorite-button");
 
         function updateFavoriteButton() {
-            if (isFavorite(bird.comName)) {
+            if (isFavorite(bird.name)) {
                 favoriteButton.textContent = "remove from favorites";
             } else {
                 favoriteButton.textContent = "add to favorites";
@@ -70,13 +72,18 @@ export async function renderBirdOfTheDay() {
         updateFavoriteButton();
 
         favoriteButton.onclick = () => {
-            if (isFavorite(bird.comName)) {
-                removeFavorite(bird.comName);
+            if (isFavorite(bird.name)) {
+                removeFavorite(bird.name);
             } else {
-                addFavorite(bird.comName);
+                addFavorite(bird.name);
             }
             updateFavoriteButton();
         };
+
+        // Daily Message
+        const messageEl = document.getElementById("love-note");
+        messageEl.textContent = getDailyMessage();
+
 
 
     } catch (error) {
@@ -101,7 +108,7 @@ import { getFavorites } from "./storageService.js";
 
 export function renderFavorites() {
     const listEl = document.getElementById("favorites-list");
-    const emptyMsg = document.getElementById("favorites-empty");
+    const emptyMsg = document.getElementById("empty-message");
 
     const favorites = getFavorites();
 

@@ -20,7 +20,17 @@
 
     <!--Main App-->
     <section id="bird-screen" class ="hidden">
-        <button id="open-favorites">view favorites</button>
+        <header class="bird-header">
+            <button id="menu-toggle" class="menu-btn">☰</button>
+
+            <nav id="bird-menu" class="menu">
+                <button id="menu-bird">bird of the day</button>
+                <button id="open-favorites">favorites</button>
+                <button id="menu-seen">birds you've seen</button>
+                <button id="menu-not-seen">birds you haven't seen</button>
+            </nav>
+        </header>
+        
 
         <h2 id="today-date"></h2>
 
@@ -30,19 +40,16 @@
 
         <p id="love-note"></p>
 
-        <h3>read about your bird here:</h3>
-        <p id="bird-fact"></p>
-
         <div class="bird-log">
             <h2>i have some more questions...</h2>
             <p>have you seen this bird before?</p>
             <label>
-                <input type="radio" name="seen-status" valie="yes">
+                <input type="radio" name="seen-status" value="yes">
                 yes
             </label><br>
 
             <label>
-                <input type="radio" name="seen-status" valie="yes">
+                <input type="radio" name="seen-status" value="no">
                 no
             </label><br>
 
@@ -57,13 +64,13 @@
     <section id="favorites-screen" class="hidden">
         <h1>your favorite birds</h1>
 
-        <p id="empty-message" style="display:none;">
+        <p id="empty-message" class="hidden">
             no favorites yet — add some birds you love.
         </p>
 
         <ul id="favorites-list"></ul>
 
-        <button id="back-home">back to home</button>
+        <button id="back-home" class="btn">back to home</button>
 
     <script type="module" src="js/app.js"></script>
 </body>
